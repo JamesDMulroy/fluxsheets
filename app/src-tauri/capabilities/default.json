@@ -1,0 +1,19 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Default permissions. Files: the renderer has no fs or dialog plugin permission. Files are chosen in native dialogs run from Rust (fs_pick_open_file, fs_pick_save_file) and read or written only through the spreadsheet file commands, which accept exactly the picked files (src/fs_commands.rs). Network: no http plugin permission. The only local HTTP request (the Settings probe of the opt-in REST API) is the Rust command probe_local_api with a fixed URL; URL imports use fetch_public_text (src/webfetch.rs) and AI requests use ai_query (src/keystore.rs).",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:default",
+    "core:window:default",
+    "core:window:allow-minimize",
+    "core:window:allow-maximize",
+    "core:window:allow-toggle-maximize",
+    "core:window:allow-unmaximize",
+    "core:window:allow-is-maximized",
+    "core:window:allow-close",
+    "core:window:allow-start-dragging"
+  ]
+}

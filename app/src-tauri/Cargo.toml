@@ -1,0 +1,35 @@
+[package]
+name = "fluxsheets"
+version = "0.3.3"
+edition = "2021"
+
+[lib]
+name = "fluxsheets_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["image-png"] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+axum = "0.8"
+tower-http = { version = "0.6", features = ["cors"] }
+# `stream` powers the SSRF-hardened webfetch body cap (bytes_stream), which must
+# enforce the limit on chunked/no-Content-Length responses too.
+# OS credential store for the AI API keys (keystore.rs); nothing else uses it.
+keyring = { version = "3", features = ["windows-native", "apple-native"] }
+# rustls only: no native-tls/openssl in the tree.
+reqwest = { version = "0.12", default-features = false, features = ["json", "stream", "rustls-tls", "charset", "http2"] }
+futures-util = "0.3"
+getrandom = "0.2"
+subtle = "2"
+
+
+[dev-dependencies]
+# Test-only: `tokio::test(start_paused = true)` so the 10s bridge timeout is exercised
+# deterministically without a 10s test.
+tokio = { version = "1", features = ["test-util"] }

@@ -1,0 +1,12 @@
+{
+  "name": "fluxsheets-qc-playwright",
+  "private": true,
+  "type": "module",
+  "description": "Browser-harness Playwright regression suite for FluxSheets (self-contained).",
+  "scripts": {
+    "test": "node regression.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.59.1"
+  }
+}

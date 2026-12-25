@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+/* Dark theme (default) */
+:root,
+[data-theme="dark"] {
+  /* FluxSheets identity: jade-green data instrument on warm-neutral graphite —
+     deliberately NOT the generic indigo/blue-purple SaaS palette. */
+  --fs-bg: #0b0d0c;
+  --fs-bg-secondary: #121513;
+  --fs-bg-tertiary: #191d1a;
+  --fs-surface: #202523;
+  --fs-border: #2d3330;
+  --fs-text: #edf0ed;
+  --fs-text-secondary: #a8b3ac;
+  --fs-text-muted: #8a978f;
+  --fs-accent: #16a06d;
+  --fs-accent-hover: #22b981;
+  /* Accent ink for small text/glyphs sitting on accent-tinted badges: needs AA
+     against the tint over each theme's surface (differs per theme). */
+  --fs-accent-on-tint: #22b981;
+  --fs-accent-glow: #4fd8a6;
+  /* Foreground for solid accent-filled controls (buttons/badges). Dark theme's
+     jade is too light for white text (3.34:1) but plenty dark for black text
+     against both --fs-accent and --fs-accent-hover (6.28:1 / 8.32:1). */
+  --fs-accent-foreground: #000000;
+  --fs-grid-line: #1c211e;
+  --fs-grid-line-strong: #2b322d;
+  --fs-header-bg: #101312;
+  --fs-header-text: #8a978f;
+  --fs-cell-edit-bg: #17201b;
+  --fs-selection: rgba(22, 160, 109, 0.15);
+  --fs-selection-border: #16a06d;
+  --fs-frozen-border: #0f7a54;
+  --fs-zebra: rgba(255, 255, 255, 0.02);
+}
+
+[data-theme="light"] {
+  --fs-bg: #f7f8f6;
+  --fs-bg-secondary: #eef1ed;
+  --fs-bg-tertiary: #e5eae4;
+  --fs-surface: #ffffff;
+  --fs-border: #d2dad0;
+  --fs-text: #16201a;
+  --fs-text-secondary: #4a5850;
+  --fs-text-muted: #5d6b62;
+  --fs-accent: #0f7a54;
+  /* Nudged from #128a5c: at that value white text on hover only reached
+     4.36:1 (fails AA). #128a5c -> #0f7d55 keeps the same jade hue/identity
+     while clearing 4.5:1 (5.14:1) against the white foreground below. */
+  --fs-accent-hover: #0f7d55;
+  --fs-accent-on-tint: #0d6b49;
+  --fs-accent-glow: #4fbf8f;
+  /* Light theme's darker jade is dark enough for white text against both
+     --fs-accent and --fs-accent-hover (5.34:1 / 5.14:1). */
+  --fs-accent-foreground: #ffffff;
+  --fs-grid-line: #e2e8e0;
+  --fs-grid-line-strong: #ccd6cc;
+  --fs-header-bg: #e8ede6;
+  --fs-header-text: #4a5850;
+  --fs-cell-edit-bg: #ffffff;
+  --fs-selection: rgba(15, 122, 84, 0.12);
+  --fs-selection-border: #0f7a54;
+  --fs-frozen-border: #0f7a54;
+  --fs-zebra: rgba(0, 0, 0, 0.025);
+}
+
+/* Accent color overrides. All four are bright/saturated enough that black text
+   clears 4.5:1 against both the default and hover values (4.96:1 minimum);
+   this overrides the theme-based --fs-accent-foreground regardless of light/dark. */
+[data-accent="violet"] {
+  --fs-accent: #8b5cf6;
+  --fs-accent-hover: #a78bfa;
+  --fs-accent-glow: #c4b5fd;
+  --fs-accent-foreground: #000000;
+}
+[data-accent="blue"] {
+  --fs-accent: #3b82f6;
+  --fs-accent-hover: #60a5fa;
+  --fs-accent-glow: #93bbfd;
+  --fs-accent-foreground: #000000;
+}
+[data-accent="emerald"] {
+  --fs-accent: #10b981;
+  --fs-accent-hover: #34d399;
+  --fs-accent-glow: #6ee7b7;
+  --fs-accent-foreground: #000000;
+}
+[data-accent="rose"] {
+  --fs-accent: #f43f5e;
+  --fs-accent-hover: #fb7185;
+  --fs-accent-glow: #fda4af;
+  --fs-accent-foreground: #000000;
+}
+
+/* Base styles */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--fs-bg);
+  color: var(--fs-text);
+  overflow: hidden;
+  user-select: none;
+  font-size: 13px;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--fs-bg-secondary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--fs-border);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--fs-text-muted);
+}
+::-webkit-scrollbar-corner {
+  background: var(--fs-bg-secondary);
+}
+
+/* Selection highlight */
+::selection {
+  background: rgba(22, 160, 109, 0.35);
+}
+
+/* Grid cell text input */
+.cell-editor {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  border: 2px solid var(--fs-accent);
+  outline: none;
+  background: var(--fs-cell-edit-bg);
+  color: var(--fs-text);
+  padding: 0 4px;
+  box-sizing: border-box;
+}
+
+/* Utility: prevent text selection during drag */
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ── Cell Lens inspection mode ─────────────────────────────
+   When the Lens is active and a cell with lineage is selected, the grid enters a
+   focus state: precedent/dependent cells stay full-contrast while everything else
+   recedes so the lineage pops. The global prefers-reduced-motion rule below caps
+   these transitions, so the dim applies instantly for reduced-motion users. */
+.fs-insp-cell {
+  transition: opacity 0.18s ease, filter 0.18s ease;
+}
+.fs-insp-dim {
+  opacity: 0.26;
+  filter: grayscale(0.6);
+}
+
+/* Focus-visible ring for keyboard navigation — WCAG AA compliant */
+button:focus-visible,
+[tabindex]:focus-visible,
+a:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--fs-accent, #16a06d);
+  outline-offset: 2px;
+}
+
+/* Reduced motion support for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print styles — hide UI, show only grid content */
+@media print {
+  /* Hide all chrome: title bar, toolbar, format bar, formula bar, tab bar, status bar, dialogs */
+  body, html, #root {
+    overflow: visible !important;
+    height: auto !important;
+  }
+  /* Only the sheet grid should be visible */
+  [data-print-hide] {
+    display: none !important;
+  }
+}
