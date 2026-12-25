@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.3.4]
+
+### Security
+- **Dependencies:** Tauri is updated to 2.13. The Linux window libraries it brings in no longer include the old glib version that had a known advisory.
+
 ## [0.3.3]
 
 ### Security

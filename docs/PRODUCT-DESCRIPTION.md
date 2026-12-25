@@ -1,6 +1,6 @@
 # FluxSheets — Product Description
 
-> Version: 0.3.3 | Port: 1427 (dev) / 18428 (local REST API, opt-in, token-gated)
+> Version: 0.3.4 | Port: 1427 (dev) / 18428 (local REST API, opt-in, token-gated)
 > Stack: Tauri 2 + React 19 + TypeScript 5.8 + Zustand 5 + Vite 7
 > Identifier: com.summitflux.fluxsheets
 
