@@ -106,7 +106,8 @@ const CURSOR_COLORS = [
 function generateId(prefix: string): string {
   const chars = "abcdefghijklmnopqrstuvwxyz0123456789";
   let id = "";
-  for (let i = 0; i < 8; i++) id += chars[Math.floor(Math.random() * chars.length)];
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  for (let i = 0; i < 8; i++) id += chars[bytes[i] % chars.length];
   return `${prefix}_${id}_${Date.now().toString(36)}`;
 }
 
@@ -236,7 +237,7 @@ export class CollaborationEngine {
   createSession(userName?: string): string {
     const sessionId = generateId("ses");
     const userId = generateId("usr");
-    const name = userName ?? `User ${Math.floor(Math.random() * 1000)}`;
+    const name = userName ?? `User ${crypto.getRandomValues(new Uint16Array(1))[0] % 1000}`;
 
     this.localUser = {
       id: userId,
@@ -269,7 +270,7 @@ export class CollaborationEngine {
     if (!sessionId) return false;
 
     const userId = generateId("usr");
-    const name = userName ?? `User ${Math.floor(Math.random() * 1000)}`;
+    const name = userName ?? `User ${crypto.getRandomValues(new Uint16Array(1))[0] % 1000}`;
 
     this.localUser = {
       id: userId,

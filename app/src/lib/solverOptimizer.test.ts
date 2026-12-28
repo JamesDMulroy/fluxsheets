@@ -157,7 +157,7 @@ describe("validateSolverRequest", () => {
     ],
   ])("rejects %j", (body, expected) => {
     expect(() => validateSolverRequest(body)).toThrow(SolverRequestError);
-    expect(() => validateSolverRequest(body)).toThrow(new RegExp(expected.replace(/[[\]().]/g, "\\$&")));
+    expect(() => validateSolverRequest(body)).toThrow(new RegExp(expected.replace(/[[\]().\\]/g, "\\$&")));
   });
 
   it("caps the dimensions that drive work", () => {

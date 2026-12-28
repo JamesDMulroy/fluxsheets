@@ -9,8 +9,8 @@ Security fixes are applied to the current release line:
 ## Reporting a Vulnerability
 
 FluxSheets is maintained by a single maintainer. To report a vulnerability, contact
-the maintainer **privately** — open a draft/security advisory in this repository if
-the platform supports it, otherwise email <https://jamesmulroy.com>. Please do **not** open a public issue for security reports.
+the maintainer **privately** with GitHub private vulnerability reporting:
+<https://github.com/JamesDMulroy/fluxsheets/security/advisories/new>. Please do **not** open a public issue for security reports.
 
 We follow coordinated disclosure: we will acknowledge your report, work with you to
 confirm the issue, develop a fix, and credit you in the release notes if you wish.

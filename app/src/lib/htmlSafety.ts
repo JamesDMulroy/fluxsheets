@@ -41,7 +41,7 @@ export function cellStyleCss(style: CellStyle): string {
   if (fontFamily) {
     const families = fontFamily.split(',').map((family) => family.trim()).filter(Boolean);
     if (families.length) {
-      declarations.push(`font-family: ${families.map((family) => `'${family.replace(/'/g, "\\'")}'`).join(', ')}`);
+      declarations.push(`font-family: ${families.map((family) => `'${family.replace(/[\\']/g, "\\$&")}'`).join(', ')}`);
     }
   }
   if (color) declarations.push(`color: ${color}`);
