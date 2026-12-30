@@ -4,7 +4,7 @@ import { serializeToFxs } from "../lib/fileTypes";
 const calls: Array<{ cmd: string; args: any }> = [];
 let backupReject = false;
 const path = "C:/Old/book.fxs";
-const legacyJson = JSON.stringify(serializeToFxs([{ id: "s1", name: "Sheet 1", cells: new Map([["A1", { value: 253402300800000, styleIndex: 0 }]]), charts: [], conditionalFormats: [], namedRanges: [], columns: new Map(), rows: new Map() } as any], [{ numberFormat: "yyyy-mm-dd" }], 0));
+const legacyJson = JSON.stringify(serializeToFxs([{ id: "s1", name: "Sheet 1", cells: new Map([["A1", { value: 253402214400000, styleIndex: 0 }]]), charts: [], conditionalFormats: [], namedRanges: [], columns: new Map(), rows: new Map() } as any], [{ numberFormat: "yyyy-mm-dd" }], 0));
 const cleanJson = JSON.stringify(serializeToFxs([{ id: "s1", name: "Sheet 1", cells: new Map(), charts: [], conditionalFormats: [], namedRanges: [], columns: new Map(), rows: new Map() } as any], [], 0));
 
 vi.mock("../lib/safeTauri", () => ({
